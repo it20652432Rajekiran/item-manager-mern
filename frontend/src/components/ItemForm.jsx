@@ -1,61 +1,57 @@
 import { useState } from "react";
 
-function ItemForm({ initialValues, onSubmit, submitText }) {
-  const [formData, setFormData] = useState(
-    initialValues || {
-      name: "",
-      category: "",
-      price: "",
-      description: "",
-      imageUrl: "",
-    }
-  );
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+function ItemForm({ onSubmit, initialData }) {
+  const [name, setName] = useState(initialData?.name || "");
+  const [description, setDescription] = useState(initialData?.description || "");
+  const [price, setPrice] = useState(initialData?.price || "");
+  const [serialNumber, setSerialNumber] = useState(initialData?.serialNumber || "");
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     onSubmit({
-      ...formData,
-      price: Number(formData.price),
+      name,
+      description,
+      price,
+      serialNumber,
     });
   };
 
   return (
-    <form className="form-card" onSubmit={handleSubmit}>
-      <h2>{submitText}</h2>
+    <form onSubmit={handleSubmit} className="item-form">
+      <input
+        type="text"
+        placeholder="Item Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        required
+      />
 
-      <label>Item Name</label>
-      <input name="name" value={formData.name} onChange={handleChange} required />
+      <input
+        type="text"
+        placeholder="Description"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        required
+      />
 
-      <label>Category</label>
-      <input name="category" value={formData.category} onChange={handleChange} required />
-
-      <label>Price</label>
       <input
         type="number"
-        name="price"
-        value={formData.price}
-        onChange={handleChange}
+        placeholder="Price"
+        value={price}
+        onChange={(e) => setPrice(e.target.value)}
         required
       />
 
-      <label>Description</label>
-      <textarea
-        name="description"
-        rows="4"
-        value={formData.description}
-        onChange={handleChange}
+      <input
+        type="text"
+        placeholder="Serial Number"
+        value={serialNumber}
+        onChange={(e) => setSerialNumber(e.target.value)}
         required
       />
 
-      <label>Image URL</label>
-      <input name="imageUrl" value={formData.imageUrl} onChange={handleChange} />
-
-      <button className="btn primary" type="submit">{submitText}</button>
+      <button type="submit">Save Item</button>
     </form>
   );
 }
